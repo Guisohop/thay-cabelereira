@@ -1,0 +1,92 @@
+:root {
+  /* preto quente (seções escuras) */
+  --wood-950: #0b0907;
+  --wood-900: #14100c;
+  --wood-800: #1f1810;
+  --wood-700: #2b2116;
+  --wood-line: #3a2d1b;
+  /* ouro: destaques sobre preto */
+  --oak: #c9a14a;
+  --oak-deep: #8f6b24;
+  --sand: #e3d2a6;
+  /* ouro para texto pequeno sobre creme (contraste AA) */
+  --gold-ink: #7d5c1c;
+  --gold-hi: #ecd08a;
+  /* seções claras */
+  --white: #fffdf8;
+  --linen: #f6f0e4;
+  --line: #e6dac2;
+  --text: #1a1510;
+  --text-soft: #675b48;
+  --wa: #1e9e50;
+
+  --gold-grad: linear-gradient(135deg, #f1d98f 0%, #c9a14a 42%, #8f6b24 100%);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-fashion: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --font-body: 'Jost', system-ui, sans-serif;
+  --header-h: 78px;
+  /* brilho dourado discreto no canto das seções escuras */
+  --grain: radial-gradient(900px 480px at 88% -8%, rgba(201, 161, 74, 0.13), transparent 62%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--wood-950);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--oak);
+  color: var(--wood-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

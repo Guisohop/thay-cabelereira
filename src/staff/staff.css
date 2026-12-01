@@ -1,0 +1,271 @@
+/* Área da equipe (/funcionarios): login e agenda do profissional */
+
+.stf-login,
+.stf,
+.stf-notice {
+  --cta-bg: var(--wood-800);
+  --cta-fg: #fff;
+  --cta-hover: var(--wood-950);
+  color: var(--text);
+}
+
+.stf-muted {
+  margin: 0.35rem 0 0;
+  color: var(--text-soft);
+}
+.stf-loading {
+  margin: 0;
+  padding: 40vh 16px 0;
+  text-align: center;
+  color: var(--text-soft);
+}
+.stf-alert {
+  margin: 14px 0;
+  padding: 10px 14px;
+  border: 1px solid #c4574b;
+  border-radius: 3px;
+  background: #fbe9e6;
+  color: #7a2a21;
+  font-size: 0.95rem;
+}
+.stf-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ---------- cartão (login e avisos) ---------- */
+.stf-card {
+  width: min(100%, 420px);
+  padding: 34px 30px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 18px 50px rgba(42, 26, 18, 0.1);
+}
+.stf-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.stf-card__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: var(--wood-800);
+  color: var(--oak);
+}
+.stf-field {
+  display: block;
+  margin-top: 18px;
+}
+.stf-field > span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.stf-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.9rem;
+  background: #fff;
+  border: 1px solid #cdbfae;
+  border-radius: 3px;
+  color: var(--text);
+}
+.stf-field input:focus {
+  border-color: var(--wood-800);
+  outline: 3px solid color-mix(in srgb, var(--oak) 45%, transparent);
+  outline-offset: 0;
+}
+.stf-pass {
+  position: relative;
+}
+.stf-pass input {
+  padding-right: 5.6rem;
+}
+.stf-pass__toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  padding: 8px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  color: var(--oak-deep);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.stf-pass__toggle:hover {
+  background: var(--linen);
+}
+.stf-card .btn--block {
+  margin-top: 24px;
+}
+.stf-help {
+  margin: 18px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+.stf-notice {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+  background: var(--linen);
+}
+
+/* ---------- login em duas colunas ---------- */
+.stf-login {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  min-height: 100vh;
+}
+.stf-login__side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(28px, 4vw, 56px);
+  color: #fff;
+  background-color: var(--wood-900);
+  background-image: linear-gradient(180deg, rgba(28, 17, 12, 0.78), rgba(28, 17, 12, 0.92)), var(--side-img, var(--grain));
+  background-size: cover;
+  background-position: 62% center;
+  --cta-bg: var(--oak);
+  --cta-fg: var(--wood-950);
+}
+.stf-login__eyebrow {
+  margin: 0 0 12px;
+  color: var(--oak);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.stf-login__pitch h1 {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.stf-login__pitch p:last-child {
+  max-width: 38ch;
+  margin: 1rem 0 0;
+  color: var(--sand);
+  font-size: 1.1rem;
+}
+.stf-login__back {
+  color: var(--sand);
+  text-underline-offset: 3px;
+}
+.stf-login__back:hover {
+  color: #fff;
+}
+.stf-login__panel {
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  background: var(--linen);
+}
+
+@media (max-width: 860px) {
+  .stf-login {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .stf-login__side {
+    gap: 20px;
+    padding: 22px 16px 26px;
+  }
+  .stf-login__pitch h1 {
+    font-size: 2rem;
+  }
+  .stf-login__pitch p:last-child {
+    display: none;
+  }
+  .stf-login__back {
+    display: none;
+  }
+  .stf-login__panel {
+    padding: 24px 16px 48px;
+    align-items: start;
+  }
+  .stf-card {
+    padding: 28px 22px;
+  }
+}
+
+/* ---------- agenda ---------- */
+.stf {
+  min-height: 100vh;
+  padding-bottom: 56px;
+  background: var(--linen);
+}
+.stf__top {
+  background: var(--wood-950);
+  color: #fff;
+  border-bottom: 1px solid var(--wood-line);
+  --cta-bg: var(--oak);
+  --cta-fg: var(--wood-950);
+}
+.stf__bar,
+.stf__main {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+.stf__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 68px;
+}
+.stf__user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.stf__who {
+  display: grid;
+  text-align: right;
+  line-height: 1.2;
+}
+.stf__who small {
+  color: var(--sand);
+}
+.stf__main {
+  padding-top: 28px;
+}
+.stf__hello h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1.05;
+}
+.stf__agenda {
+  margin-top: 26px;
+}
+.stf__foot {
+  margin-top: 28px;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 640px) {
+  .stf__who small {
+    display: none;
+  }
+}

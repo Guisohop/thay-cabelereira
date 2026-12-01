@@ -1,0 +1,302 @@
+/* =====================================================================
+   AGENDAMENTO (seção escura) e a "comanda"
+   ===================================================================== */
+
+.notice {
+  margin: 12px 0 0;
+  color: var(--sand);
+}
+.notice--error {
+  padding: 10px 14px;
+  border: 1px solid #d9776c;
+  border-radius: 3px;
+  background: rgba(217, 119, 108, 0.14);
+  color: #ffd1cb;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  margin-top: 40px;
+}
+
+/* ---------- etapas ---------- */
+.step {
+  padding: 28px 0;
+  border-top: 1px solid var(--wood-line);
+  transition: opacity 0.2s;
+}
+.step--off {
+  opacity: 0.38;
+  pointer-events: none;
+}
+.step__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+.step__num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--oak);
+  color: var(--wood-950);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+.opt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--wood-line);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.22);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.opt span {
+  font-size: 0.9rem;
+  color: var(--sand);
+}
+.opt:hover {
+  border-color: var(--oak);
+}
+.opt[aria-pressed='true'] {
+  border-color: var(--oak);
+  background: rgba(199, 154, 99, 0.18);
+  box-shadow: inset 4px 0 0 var(--oak);
+}
+
+/* ---------- dias ---------- */
+.days {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.day {
+  flex: 0 0 66px;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  padding: 10px 0;
+  border: 1px solid var(--wood-line);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  scroll-snap-align: start;
+  line-height: 1.25;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.day__dow,
+.day__mon {
+  font-size: 0.8rem;
+  color: var(--sand);
+}
+.day__num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.day:hover:not(:disabled) {
+  border-color: var(--oak);
+}
+.day[aria-pressed='true'] {
+  border-color: var(--oak);
+  background: var(--oak);
+  color: var(--wood-950);
+}
+.day[aria-pressed='true'] .day__dow,
+.day[aria-pressed='true'] .day__mon {
+  color: var(--wood-900);
+}
+.day:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ---------- horários ---------- */
+.slots {
+  margin-top: 14px;
+}
+.slots__group + .slots__group {
+  margin-top: 16px;
+}
+.slots__label {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--sand);
+}
+.slots__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+}
+.slot {
+  padding: 10px 0;
+  border: 1px solid var(--wood-line);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.22);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.slot:hover {
+  border-color: var(--oak);
+}
+.slot[aria-pressed='true'] {
+  border-color: var(--oak);
+  background: var(--oak);
+  color: var(--wood-950);
+}
+
+/* ---------- formulário ---------- */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.field {
+  display: block;
+}
+.field__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: var(--sand);
+}
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--wood-line);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+.input::placeholder {
+  color: #a58f79;
+}
+.input:focus {
+  border-color: var(--oak);
+}
+
+/* ---------- comanda ---------- */
+.ticket {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+}
+.ticket__top {
+  padding: 24px 24px 12px;
+}
+.ticket__title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+.ticket__row {
+  display: grid;
+  gap: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ticket__row dt {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+.ticket__row dd {
+  margin: 0;
+  font-weight: 600;
+}
+.ticket__row .ticket__empty {
+  font-weight: 400;
+  color: #a08f7e;
+}
+.ticket__cut {
+  position: relative;
+  border-top: 2px dashed var(--line);
+}
+.ticket__cut::before,
+.ticket__cut::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--wood-900);
+}
+.ticket__cut::before {
+  left: -10px;
+}
+.ticket__cut::after {
+  right: -10px;
+}
+.ticket__bottom {
+  display: grid;
+  gap: 12px;
+  padding: 18px 24px 24px;
+}
+.ticket__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.ticket__total strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1;
+}
+.ticket__note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+/* ---------- confirmação ---------- */
+.done {
+  max-width: 440px;
+  margin-inline: auto;
+}
+.done .ticket {
+  position: static;
+}
+.done__text {
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .book {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ticket {
+    position: static;
+  }
+}
